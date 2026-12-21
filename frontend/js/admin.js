@@ -523,6 +523,16 @@ function showSection(sectionId) {
    * when its page is opened.
    */
 
+  /* =========================================
+   LOAD ALL ADMIN ORDERS
+========================================= */
+
+if (sectionId === "orders") {
+
+  loadAdminOrders();
+
+}
+
   if (
     sectionId === "vendors" &&
     typeof loadVendors ===
@@ -5658,6 +5668,115 @@ async function sendAdminSupportMessage() {
       error.message ||
       "Unable to send message."
     );
+
+  }
+
+}
+
+
+/* =========================================
+   ADMIN ORDER & TRANSACTION MONITOR
+========================================= */
+
+async function loadAdminOrders() {
+
+  const container =
+    document.getElementById("adminOrders");
+
+  if (!container) return;
+
+  container.textContent = "Loading orders...";
+
+  try {
+
+    const response = await fetch(
+      `${API}/orders`,
+      {
+        method: "GET",
+        headers: getHeaders()
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.message || "Failed to load orders"
+      );
+    }
+
+    const orders = Array.isArray(data)
+      ? data
+      : data.orders || [];
+
+    container.replaceChildren();
+
+    if (!orders.length) {
+
+      container.textContent =
+        "No orders have been created yet.";
+
+      return;
+    }
+
+    for (const order of orders) {
+
+      const card =
+        document.createElement("div");
+
+      card.className = "admin-order-card";
+
+      const heading =
+        document.createElement("h3");
+
+      heading.textContent =
+        `Order #${order.id}`;
+
+      card.appendChild(heading);
+
+      const fields = [
+        ["Buyer", order.buyer_name],
+        ["Pi Username", order.pi_username],
+        ["Vendor ID", order.vendor_id],
+["Vendor", order.vendor_name],
+["Vendor Pi Username", order.vendor_pi_username],
+        ["Product", order.name],
+        ["Quantity", order.quantity],
+        ["Unit Price", order.unit_price_pi],
+        ["Subtotal", order.subtotal_pi],
+        ["Order Total", `${order.total_pi} Pi`],
+        ["Platform Fee", `${order.platform_fee_pi} Pi`],
+        ["Vendor Amount", `${order.vendor_amount_pi} Pi`],
+        ["Order Status", order.status],
+        ["Payment Status", order.payment_status],
+        ["Delivery Status", order.delivery_status],
+        ["Payment ID", order.pi_payment_id],
+        ["Transaction ID", order.pi_txid],
+        ["Date", order.created_at]
+      ];
+
+      for (const [label, value] of fields) {
+
+        const line =
+          document.createElement("p");
+
+        line.textContent =
+          `${label}: ${value ?? "N/A"}`;
+
+        card.appendChild(line);
+
+      }
+
+      container.appendChild(card);
+
+    }
+
+  } catch (error) {
+
+    console.error("Admin orders:", error);
+
+    container.textContent =
+      `Unable to load orders: ${error.message}`;
 
   }
 
