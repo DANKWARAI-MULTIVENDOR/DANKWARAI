@@ -698,3 +698,37 @@ button:disabled {
   }
 
 }
+
+/* =========================================
+   ADMIN ORDER MONITOR
+========================================= */
+
+#adminOrders {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.admin-order-card {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 18px;
+  color: #222222;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.admin-order-card h3 {
+  margin: 0 0 12px;
+  color: #166534;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 10px;
+}
+
+.admin-order-card p {
+  margin: 8px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
