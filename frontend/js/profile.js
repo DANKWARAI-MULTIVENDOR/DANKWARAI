@@ -114,17 +114,11 @@ function loadProfile() {
 
     if (userUsername) {
 
-      if (user.username) {
+      const username =
+  user.pi_username || user.username;
 
-        userUsername.textContent =
-          "@" + user.username;
-
-      } else {
-
-        userUsername.textContent =
-          "@pi-user";
-
-      }
+userUsername.textContent =
+  username ? "@" + username : "@pi-user";
 
     }
 
