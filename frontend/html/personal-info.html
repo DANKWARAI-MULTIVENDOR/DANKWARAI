@@ -1,5 +1,170 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Personal Information | Dankwarai Multivendor</title><link rel="stylesheet" href="../css/account.css"></head>
-<body data-page="personal"><main class="page"><h1>Personal Information</h1><div id="content"><div class="card">Loading...</div></div><div class="card"><button onclick="accountLogout()">Logout</button></div></main>
-<script src="../js/account.js"></script></body></html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Edit Profile | DANKWARAI</title>
+
+  <link rel="stylesheet" href="../css/account.css">
+
+  <style>
+    .profile-editor {
+      max-width: 550px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #198754;
+      margin: 15px auto;
+      display: block;
+    }
+
+    .profile-field {
+      margin: 18px 0;
+    }
+
+    .profile-field label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .profile-field input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .save-btn {
+      width: 100%;
+      background: #198754;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .remove-btn {
+      width: 100%;
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="profile-editor">
+
+    <h1>Edit Profile</h1>
+
+    <div class="card">
+
+      <img
+        id="profilePreview"
+        class="profile-photo"
+        src="../images/default-avatar.png"
+        alt="Profile picture"
+      >
+
+      <form id="profileForm">
+
+        <div class="profile-field">
+          <label for="fullName">Full Name</label>
+
+          <input
+            type="text"
+            id="fullName"
+            maxlength="100"
+            placeholder="Enter your complete name"
+            required
+          >
+        </div>
+
+        <div class="profile-field">
+          <label for="piUsername">Pi Username</label>
+
+          <input
+            type="text"
+            id="piUsername"
+            readonly
+          >
+        </div>
+
+        <div class="profile-field">
+          <label for="profilePhoto">
+            Upload Profile Picture
+          </label>
+
+          <input
+            type="file"
+            id="profilePhoto"
+            accept="image/jpeg,image/png,image/webp"
+          >
+        </div>
+
+        <button
+          type="button"
+          id="removePhoto"
+          class="remove-btn"
+        >
+          Remove Picture
+        </button>
+
+        <button
+          type="submit"
+          id="saveProfile"
+          class="save-btn"
+        >
+          Save Changes
+        </button>
+
+        <p id="message" role="status"></p>
+
+      </form>
+
+    </div>
+
+    <a
+      href="../html/profile.html"
+      class="back-link"
+    >
+      Back to Profile
+    </a>
+
+  </main>
+
+  <script src="../js/personal-info.js"></script>
+
+</body>
+</html>
