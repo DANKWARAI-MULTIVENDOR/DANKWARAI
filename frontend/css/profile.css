@@ -721,3 +721,8 @@ body {
     font-size: 13px;
   }
 }
+
+/* Hide the badge when there are no unread notifications */
+#notificationBadge[hidden] {
+  display: none !important;
+}
