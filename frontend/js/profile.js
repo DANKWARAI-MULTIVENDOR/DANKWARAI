@@ -1164,3 +1164,46 @@ setInterval(() => {
     updateNotificationBadge();
   }
 }, 30000);
+
+/* =========================================
+   LOAD SAVED PROFILE PICTURE
+========================================= */
+
+async function loadProfilePicture() {
+  const avatar = document.getElementById("profileAvatar");
+  const token = localStorage.getItem("token");
+
+  if (!avatar || !token) return;
+
+  try {
+    const response = await fetch(`${API_URL}/profile`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      cache: "no-store"
+    });
+
+    if (!response.ok) return;
+
+    const data = await response.json();
+    const picture = data.user?.profile_image;
+
+    if (
+      typeof picture !== "string" ||
+      !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(picture)
+    ) {
+      return;
+    }
+
+    const image = document.createElement("img");
+    image.alt = "Profile picture";
+
+    image.onload = () => avatar.replaceChildren(image);
+    image.src = picture;
+
+  } catch (error) {
+    console.error("Profile picture:", error);
+  }
+}
+
+window.addEventListener("pageshow", loadProfilePicture);

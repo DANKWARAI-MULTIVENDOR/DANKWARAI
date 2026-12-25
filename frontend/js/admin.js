@@ -1876,6 +1876,8 @@ async function loadPendingVendors() {
 
         <div class="card">
 
+${vendorAvatarHTML(vendor.profile_image)}
+
           <h3>
             ${escapeHTML(
               vendor.name
@@ -2025,6 +2027,8 @@ async function loadVendors() {
 
       container.innerHTML = `
         <div class="card">
+
+${vendorAvatarHTML(vendor.profile_image)}
 
           <h3>
             No Vendors Found
@@ -5780,4 +5784,24 @@ async function loadAdminOrders() {
 
   }
 
+}
+
+function vendorAvatarHTML(picture) {
+  const valid =
+    typeof picture === "string" &&
+    /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(picture);
+
+  if (!valid) {
+    return `
+      <div class="vendor-avatar">
+        <i class="fa-solid fa-user"></i>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="vendor-avatar">
+      <img src="${picture}" alt="Vendor profile picture">
+    </div>
+  `;
 }
