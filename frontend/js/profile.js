@@ -1090,3 +1090,77 @@ function logout() {
   window.location.reload();
 
 }
+
+/* =========================================
+   UNREAD NOTIFICATION COUNTER
+========================================= */
+
+async function updateNotificationBadge() {
+  const badge = document.getElementById("notificationBadge");
+  if (!badge) return;
+
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    badge.textContent = "";
+    badge.hidden = true;
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `${API_URL}/notifications`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        cache: "no-store"
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load notifications");
+    }
+
+    const data = await response.json();
+
+    const notifications = Array.isArray(data)
+      ? data
+      : data.notifications || [];
+
+    const unreadCount = notifications.filter(
+      n => n.is_read === false ||
+           n.is_read === 0 ||
+           n.is_read === "0" ||
+           n.is_read == null
+    ).length;
+
+    badge.textContent = unreadCount > 0
+      ? String(unreadCount)
+      : "";
+
+    badge.hidden = unreadCount === 0;
+
+  } catch (error) {
+    console.error("Notification badge:", error);
+  }
+}
+
+/* Load the count when the profile opens */
+document.addEventListener(
+  "DOMContentLoaded",
+  updateNotificationBadge
+);
+
+/* Refresh when the user returns to the profile */
+window.addEventListener(
+  "pageshow",
+  updateNotificationBadge
+);
+
+/* Check for new notifications every 30 seconds */
+setInterval(() => {
+  if (!document.hidden) {
+    updateNotificationBadge();
+  }
+}, 30000);
