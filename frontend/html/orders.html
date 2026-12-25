@@ -294,9 +294,10 @@ async function loadOrders() {
        RENDER ORDERS
     ===================================================== */
 
-    container.innerHTML =
-      Object.values(grouped)
-        .map(order => {
+      container.innerHTML =
+  Object.values(grouped)
+    .sort((a, b) => Number(b.id) - Number(a.id))
+    .map(order => {
 
 
           const orderStatus =
